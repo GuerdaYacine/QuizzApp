@@ -1,35 +1,33 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useMemo } from "react";
+import { useGlobalProvider } from "hooks";
+import { CreateQuiz, Loader, Quiz, Results } from "components";
+import { View } from "types";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { showLoader, view } = useGlobalProvider();
+
+  const renderView = useMemo(() => {
+    switch (view) {
+      case View.Quiz:
+        return <Quiz />;
+      case View.Done:
+        return <Results />;
+      default:
+        return <CreateQuiz />;
+    }
+  }, [view]);
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className="container is-max-desktop py-4">
+        <h1 className="title has-text-centered">
+          React Quiz with Open Trivia Database API
+        </h1>
+        {renderView}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      {showLoader && <Loader />}
     </>
-  )
+  );
 }
 
-export default App
+export default App;

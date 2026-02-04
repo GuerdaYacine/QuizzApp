@@ -16,6 +16,16 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* Paths */
+    "baseUrl": ".",
+    "paths": {
+      "hooks": ["./src/hooks"],
+      "components": ["./src/components"],
+      "types": ["./src/types"],
+      "helpers": ["./src/helpers"],
+      "GlobalProvider": ["./src/GlobalProvider"]
+    },
+
     /* Linting */
     "strict": true,
     "noUnusedLocals": true,
